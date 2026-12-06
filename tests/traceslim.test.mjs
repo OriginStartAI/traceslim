@@ -79,6 +79,28 @@ test('redaction removes common credentials and preserves structure', () => {
   validateRun(redacted);
 });
 
+test('redaction keeps structural ids unique and rewrites references', () => {
+  const run = {
+    version: 1,
+    id: 'id-map',
+    name: 'id map',
+    events: [
+      { id: 'user@a.com', name: 'a', type: 'tool', status: 'error', start_ms: 0, duration_ms: 1 },
+      { id: 'user@b.com', name: 'b', type: 'tool', status: 'success', start_ms: 1, duration_ms: 1, parent_id: 'user@a.com' },
+      { id: 'normal', name: 'c', type: 'check', status: 'success', start_ms: 2, duration_ms: 1, parent_id: 'user@b.com' },
+    ],
+  };
+  const { run: out, redactions } = redactRun(run);
+  const ids = out.events.map((event) => event.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(!ids.some((id) => id.includes('[EMAIL]')));
+  assert.ok(ids.includes('normal'), 'ordinary ids are preserved');
+  assert.equal(out.events[1].parent_id, ids[0]);
+  assert.equal(out.events[2].parent_id, ids[1]);
+  assert.ok(redactions >= 2);
+  validateRun(out);
+});
+
 test('CLI writes a minimal run and preserves event ids', () => {
   const dir = tempDir();
   const out = join(dir, 'minimal.json');

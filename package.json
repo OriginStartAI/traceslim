@@ -1,6 +1,6 @@
 {
   "name": "traceslim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Turn a large agent trace into a smaller reproducible bug report. Keeps a selected error, its ancestors, and explicit retry chains.",

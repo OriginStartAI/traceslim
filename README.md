@@ -48,7 +48,7 @@ Everything else is removed. Unrelated but possibly relevant events are a deliber
 
 ## Redaction
 
-Common patterns are replaced: `Authorization`/`api_key`/`token`-like keys, `Bearer` tokens, `sk-` keys, URL credentials, query tokens, and emails. This is best-effort; always review the output before sharing. The input file is never modified.
+Common patterns are replaced: `Authorization`/`api_key`/`token`-like keys, `Bearer` tokens, `sk-` keys, URL credentials, query tokens, and emails. Structural event ids that contain sensitive patterns get unique stable replacements, and every `parent_id` / `retry_of` reference is rewritten to match; ordinary ids are left unchanged. This is best-effort; always review the output before sharing. The input file is never modified.
 
 ## Limits
 
