@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "demo-slim",
+  "name": "Synthetic retry run",
+  "synthetic": true,
+  "description": "Synthetic fixture for TraceSlim. A fetch fails, a retry succeeds, a later check fails.",
+  "events": [
+    {
+      "id": "plan",
+      "name": "Plan the task",
+      "type": "decision",
+      "status": "success",
+      "start_ms": 0,
+      "duration_ms": 40
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch source",
+      "type": "tool",
+      "status": "error",
+      "start_ms": 40,
+      "duration_ms": 120,
+      "parent_id": "plan",
+      "error": { "message": "synthetic timeout" },
+      "input": { "url": "https://example.com/source" }
+    },
+    {
+      "id": "retry",
+      "name": "Retry fetch",
+      "type": "tool",
+      "status": "success",
+      "start_ms": 200,
+      "duration_ms": 90,
+      "parent_id": "plan",
+      "retry_of": "fetch",
+      "attempt": 2
+    },
+    {
+      "id": "verify",
+      "name": "Verify citations",
+      "type": "check",
+      "status": "error",
+      "start_ms": 320,
+      "duration_ms": 30,
+      "parent_id": "plan",
+      "error": { "message": "2 citations missing" }
+    },
+    {
+      "id": "summary",
+      "name": "Write summary",
+      "type": "model",
+      "status": "success",
+      "start_ms": 380,
+      "duration_ms": 80,
+      "parent_id": "plan"
+    },
+    {
+      "id": "noise",
+      "name": "Cache warmup",
+      "type": "tool",
+      "status": "success",
+      "start_ms": 1000,
+      "duration_ms": 10
+    }
+  ]
+}

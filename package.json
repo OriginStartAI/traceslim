@@ -1,0 +1,18 @@
+{
+  "name": "traceslim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn a large agent trace into a smaller reproducible bug report. Keeps a selected error, its ancestors, and explicit retry chains.",
+  "bin": {
+    "traceslim": "./bin/traceslim.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check bin/traceslim.mjs && node --check lib/traceslim.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
